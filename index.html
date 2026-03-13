@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sparky AI</title>
+
+<style>
+
+body{
+background:#0f0f0f;
+color:white;
+font-family:Arial;
+display:flex;
+flex-direction:column;
+align-items:center;
+}
+
+#chat{
+width:700px;
+height:500px;
+overflow-y:auto;
+border:1px solid #333;
+padding:20px;
+margin-top:30px;
+border-radius:10px;
+background:#1a1a1a;
+}
+
+input{
+width:600px;
+padding:10px;
+margin-top:10px;
+background:#111;
+color:white;
+border:1px solid #333;
+}
+
+button{
+padding:10px;
+background:#444;
+color:white;
+border:none;
+}
+
+.dev{
+margin-top:20px;
+opacity:0.7;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Sparky AI</h1>
+<p>Powered by Ollama Mistral</p>
+
+<div id="chat"></div>
+
+<input id="msg" placeholder="Ask Sparky anything">
+<button onclick="send()">Send</button>
+
+<div class="dev">
+Developed by <b>Kaushal Shrivastava</b>
+</div>
+
+<script>
+
+async function send(){
+
+let msg=document.getElementById("msg").value
+
+let chat=document.getElementById("chat")
+
+chat.innerHTML+="<p><b>You:</b> "+msg+"</p>"
+
+let res=await fetch("http://localhost:5000/chat",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+message:msg
+})
+
+})
+
+let data=await res.json()
+
+chat.innerHTML+="<p><b>Sparky:</b> "+data.reply+"</p>"
+
+document.getElementById("msg").value=""
+
+chat.scrollTop=chat.scrollHeight
+
+}
+
+</script>
+
+</body>
+</html>
